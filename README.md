@@ -137,3 +137,10 @@ No sound files such as sound effect and BGM are included in this code because of
 ## Contact
 
 If you have any comments, requests or questions, please contact us [here](https://openvideogame.cc/contact/).
+
+
+## Play log events (v2.0.0)
+
+[Log schema, experiment sync markers and validation](PLAYLOG_FORMAT.md)
+
+Old automatic log layout (`log_<timestamp>_<ID>/snapshot.csv` and `stream_trial1.csv`): back up settings and logs, then replace the complete Windows build (exe, matching _Data, DLLs, UnityPlayer.dll and playlog_build.json). Keep old logs unchanged. Run one trial and verify run_<GUID>, timestamped summary/progress, input_trial1.csv, events_trial1.csv and log_metadata.json; compare the build identity with the release. Manual Export retains its legacy filenames.
