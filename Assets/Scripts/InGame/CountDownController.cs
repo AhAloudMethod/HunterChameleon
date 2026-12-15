@@ -77,6 +77,7 @@ public class CountDownController : MonoBehaviour
                     // ▼ 数字が変わったフレームでだけSEを鳴らす
                     if (n != prevDisplayedCount)
                     {
+                        if (prevDisplayedCount < 0) ResearchLog.Countdown();
                         AudioManager.Instance.PlaySE(SEKey.CountDown);
                         prevDisplayedCount = n;
                     }

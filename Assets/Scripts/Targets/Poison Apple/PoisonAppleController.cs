@@ -46,10 +46,12 @@ public class PoisonAppleController : MonoBehaviour, ITarget
     private void OnDisable()
     {
         CancelInvoke();
+        TargetEventTracker.Disabled(gameObject);
     }
 
     public void OnHitByTongue()
     {
+        TargetEventTracker.MarkRemoval(gameObject, "caught");
         // カメレオンの舌で捕らえられたときの処理
 
         if (IsReward)
@@ -75,6 +77,7 @@ public class PoisonAppleController : MonoBehaviour, ITarget
 
     public void OnHitByChameleon()
     {
+        TargetEventTracker.MarkRemoval(gameObject, "body_collision");
         // カメレオンの体に当たったときの処理
         DisableSelf();
     }

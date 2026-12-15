@@ -76,6 +76,7 @@ public class PlayingState : IState
             foreach (var target in targets)
             {
                 // 取得したターゲットを非表示にする
+                if (target is Component component) TargetEventTracker.MarkRemoval(component.gameObject, "trial_end");
                 target.DisableSelf();
             }
 

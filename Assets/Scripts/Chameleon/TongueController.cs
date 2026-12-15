@@ -122,6 +122,7 @@ public class TongueController : MonoBehaviour
 
         // 舌を伸ばした回数を記録する
         if (GameStatsUpdater.Instance) { GameStatsUpdater.Instance.OnTongueShot(); }
+        ShotEventRecorder.Begin(tgt);
 
         // 舌が伸びている状態にする
         isShooting = true;
@@ -147,6 +148,7 @@ public class TongueController : MonoBehaviour
 
         // 舌先にターゲットとの接触判定を依頼する
         if (tipController != null) { tipController.CheckHits(); }
+        ShotEventRecorder.Finish("resolved");
 
         // --- すぐ戻す（EaseIn） ---
         t = 0f;

@@ -50,6 +50,7 @@ public class FlySpawner : MonoBehaviour, ITargetSpawner
         direction = Calculate.GetRandomEnumValue<FlyDirection>();
         obj.transform.position = GetInitialPosition(parameter.spawnRange);
         obj.transform.rotation = GetInitialRotation();
+        TargetEventTracker.Spawned(obj);
 
         if (GameStatsUpdater.Instance && TimeKeeper.Instance)
         {

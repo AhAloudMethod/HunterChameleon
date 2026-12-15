@@ -76,11 +76,14 @@ public sealed class ParamLogger : MonoBehaviour
 
     private void OnApplicationQuit()
     {
+        ShotEventRecorder.Finish("application_quit");
+        ResearchLog.End("application_quit");
         inputRecorder?.End(clock.ElapsedSeconds, clock.IsAdvancing);
     }
 
     private void OnDestroy()
     {
+        if (Instance == this) { ShotEventRecorder.Finish("logger_destroyed"); ResearchLog.End("logger_destroyed"); }
         inputRecorder?.End(clock.ElapsedSeconds, clock.IsAdvancing);
         if (Instance == this)
         {
@@ -121,6 +124,8 @@ public sealed class ParamLogger : MonoBehaviour
         inputRecorder = new InputTrialRecorder(System.IO.Path.Combine(Application.persistentDataPath,
             "PlayLogs", "run_" + runId, "input_trial1.csv"), 1, clock.ElapsedSeconds);
 
+        ResearchLog.Begin(System.IO.Path.Combine(Application.persistentDataPath, "PlayLogs", "run_" + runId), () => clock.ElapsedSeconds);
+        ShotEventRecorder.Reset();
         isTrialInProgress = true;
         Debug.Log("[ParamLogger] 試行を開始しました。");
     }
@@ -133,6 +138,8 @@ public sealed class ParamLogger : MonoBehaviour
     {
         if (!isTrialInProgress) { return; }
 
+        ShotEventRecorder.Finish("trial_ended");
+        ResearchLog.End();
         // 進行中のStream記録と時計を停止
         streamLogger.StopStream();
         inputRecorder?.End(clock.ElapsedSeconds, clock.IsAdvancing);
@@ -168,6 +175,7 @@ public sealed class ParamLogger : MonoBehaviour
         if (!isTrialInProgress) { return; }
 
         // Stream と Clock の両方をポーズ
+        ResearchLog.Write("pause");
         PauseStream();
         clock.Pause();
 
@@ -184,6 +192,7 @@ public sealed class ParamLogger : MonoBehaviour
         // Stream と Clock の両方を再開
         ResumeStream();
         clock.Resume();
+        ResearchLog.Write("resume");
 
         Debug.Log("[ParamLogger] 試行を再開しました。");
     }
@@ -195,6 +204,8 @@ public sealed class ParamLogger : MonoBehaviour
     {
         if (!isTrialInProgress) { return; }
 
+        ShotEventRecorder.Finish("aborted");
+        ResearchLog.End("aborted");
         streamLogger.StopStream();
         inputRecorder?.End(clock.ElapsedSeconds, clock.IsAdvancing);
         clock.Stop();

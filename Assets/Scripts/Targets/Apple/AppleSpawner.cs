@@ -43,6 +43,7 @@ public class AppleSpawner : MonoBehaviour, ITargetSpawner
 
         obj.transform.position = GetInitialPosition(parameter.spawnRange);
         obj.transform.rotation = GetInitialRotation();
+        TargetEventTracker.Spawned(obj);
 
         if (GameStatsUpdater.Instance && TimeKeeper.Instance)
         {

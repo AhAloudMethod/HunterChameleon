@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 public class TongueTipTargetProcessor : MonoBehaviour, ITongueHitProcessor
 {
@@ -9,12 +10,15 @@ public class TongueTipTargetProcessor : MonoBehaviour, ITongueHitProcessor
         if (hits == null || hits.Length == 0) { return false; }
 
         bool processed = false;
+        var seen = new HashSet<ITarget>();
 
         foreach (var h in hits)
         {
             if (h.TryGetComponent(out ITarget target))
             {
+                if (!seen.Add(target)) continue;
                 processed = true;
+                string targetId = TargetEventTracker.Id(h.gameObject);
                 target.OnHitByTongue();
 
                 // ターゲットのスコア情報を取得
@@ -25,7 +29,9 @@ public class TongueTipTargetProcessor : MonoBehaviour, ITongueHitProcessor
                 float comboBonus = ComboCounter.Instance ? ComboCounter.Instance.limitedComboCount : 0f;
 
                 // コンボ中かどうかに応じて、最終的なスコアを加算
-                if (GameStatsUpdater.Instance) { GameStatsUpdater.Instance.OnScoreAdded(isCombo ? baseScore * comboBonus : baseScore); }
+                float awarded = isCombo ? baseScore * comboBonus : baseScore;
+                if (GameStatsUpdater.Instance) { GameStatsUpdater.Instance.OnScoreAdded(awarded); }
+                ShotEventRecorder.Caught(targetId, h.gameObject.name.Replace("(Clone)", "").Trim(), awarded, target.IsReward, h.transform.position);
 
                 // スコアポップアップを表示させる
                 if (ScorePopupSpawner.Instance) { ScorePopupSpawner.Instance.SpawnScorePopup(transform.position, baseScore, isCombo, comboBonus); }

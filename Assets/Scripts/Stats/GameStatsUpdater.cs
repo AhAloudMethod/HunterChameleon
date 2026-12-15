@@ -72,6 +72,7 @@ public class GameStatsUpdater : MonoBehaviour
     {
         if (!isRecordingStats) { return; }
         Score += addedScore;
+        ResearchLog.Write("score_changed", scoreDelta: addedScore, combo: ComboCounter.Instance != null ? ComboCounter.Instance.comboCount : 0);
     }
 
     public void OnTongueShot()
@@ -107,6 +108,9 @@ public class GameStatsUpdater : MonoBehaviour
     }
 
     // === リザルト描画用のヘルパ関数 ===
+
+    [StreamParam("score", Order = 100000)] private float StreamScore => Score;
+    [StreamParam("combo", Order = 100001)] private int StreamCombo => ComboCounter.Instance != null ? ComboCounter.Instance.comboCount : 0;
 
     public float GetScoreAchievementRatio(float idealScore)
     {
